@@ -1,0 +1,16 @@
+# Información privada
+.env
+.env.*
+!.env.example
+
+# Entorno virtual y archivos temporales de Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
