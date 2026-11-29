@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="portada">
+  <h1>Tu reporte ayuda a mejorar el barrio</h1>
+  <p>{{ NOMBRE }} es un sistema para registrar y dar seguimiento a problemas de calles y servicios públicos de nuestra comunidad.</p>
+  <div class="acciones">
+    <a class="boton boton-acento" href="{{ url_for('publico.registrar') }}">Registrar una incidencia</a>
+    <a class="boton boton-claro" href="{{ url_for('publico.seguimiento') }}">Consultar mi reporte</a>
+  </div>
+</section>
+
+<h2>¿Cómo funciona?</h2>
+<ol class="rejilla pasos">
+  <li class="tarjeta"><h3>Reporta</h3><p>Describe el problema, indica dónde está y, si quieres, añade una foto.</p></li>
+  <li class="tarjeta"><h3>Guarda tu código</h3><p>Recibirás un código único para identificar tu reporte.</p></li>
+  <li class="tarjeta"><h3>Haz seguimiento</h3><p>Consulta si está pendiente, en proceso o atendido.</p></li>
+</ol>
+
+<p class="nota">Este sistema no es un servicio de emergencias. Si hay peligro inmediato, llama al ECU 911.</p>
+<p><a href="{{ url_for('admin.login') }}">Acceso para el administrador</a></p>
+{% endblock %}

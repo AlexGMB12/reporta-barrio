@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Acceso administrador{% endblock %}
+{% block contenido %}
+<div class="muy-angosto">
+  <h1>Acceso administrativo</h1>
+  {% if error %}<p class="aviso aviso-error" role="alert">{{ error }}</p>{% endif %}
+  <form class="tarjeta" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="usuario">Usuario</label>
+    <input id="usuario" name="usuario" type="text" maxlength="30" required autocomplete="username" value="{{ usuario }}">
+    <label for="contrasena">Contraseña</label>
+    <input id="contrasena" name="contrasena" type="password" maxlength="128" required autocomplete="current-password">
+    <button class="boton" type="submit">Iniciar sesión</button>
+  </form>
+</div>
+{% endblock %}

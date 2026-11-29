@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "_partes.html" import etiqueta %}
+{% block titulo %}Panel de administración{% endblock %}
+{% block contenido %}
+<h1>Panel de administración</h1>
+<p>Sesión iniciada como <strong>{{ g.admin.usuario }}</strong></p>
+
+<section class="resumen" aria-label="Resumen de reportes">
+  <a class="tarjeta" href="{{ url_for('admin.panel') }}"><strong>{{ total }}</strong> Registrados</a>
+  {% for e in estados %}
+  <a class="tarjeta borde-{{ e|lower|replace(' ', '-') }}" href="{{ url_for('admin.panel', estado=e) }}"><strong>{{ resumen[e] }}</strong> {{ {'Pendiente': 'Pendientes', 'En proceso': 'En proceso', 'Atendido': 'Atendidos'}[e] }}</a>
+  {% endfor %}
+</section>
+
+<form class="tarjeta filtros" method="get">
+  <div>
+    <label for="buscar">Buscar</label>
+    <input id="buscar" name="buscar" type="search" maxlength="100" value="{{ filtros.buscar }}" placeholder="Código, descripción o ubicación">
+  </div>
+  <div>
+    <label for="tipo">Tipo</label>
+    <select id="tipo" name="tipo">
+      <option value="">Todos</option>
+      {% for t in tipos %}<option {% if filtros.tipo == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="estado">Estado</label>
+    <select id="estado" name="estado">
+      <option value="">Todos</option>
+      {% for e in estados %}<option {% if filtros.estado == e %}selected{% endif %}>{{ e }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="acciones">
+    <button class="boton" type="submit">Filtrar</button>
+    <a class="boton boton-claro" href="{{ url_for('admin.panel') }}">Limpiar</a>
+  </div>
+</form>
+
+<p>Resultados: {{ encontrados }}</p>
+
+{% for r in reportes %}
+<article class="tarjeta">
+  <div class="encabezado">
+    <div><h2>{{ r.tipo }}</h2><small>{{ r.codigo }} · {{ r.creado_en|fecha }}{% if r.tiene_foto %} · Con foto{% endif %}</small></div>
+    {{ etiqueta(r.estado) }}
+  </div>
+  <p class="texto-usuario">{{ r.descripcion|truncate(160) }}</p>
+  <p><strong>Ubicación:</strong> {{ r.ubicacion }}</p>
+  <a class="boton boton-claro" href="{{ url_for('admin.detalle', reporte_id=r.id) }}">Ver y gestionar</a>
+</article>
+{% else %}
+<p class="tarjeta centrado">No hay reportes que mostrar.</p>
+{% endfor %}
+
+{% if paginas > 1 %}
+<nav class="paginacion" aria-label="Páginas">
+  {% if pagina > 1 %}<a class="boton boton-claro" href="{{ url_for('admin.panel', pagina=pagina-1, **filtros) }}">Anterior</a>{% endif %}
+  <span>Página {{ pagina }} de {{ paginas }}</span>
+  {% if pagina < paginas %}<a class="boton boton-claro" href="{{ url_for('admin.panel', pagina=pagina+1, **filtros) }}">Siguiente</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

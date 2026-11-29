@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_partes.html" import etiqueta, linea_tiempo %}
+{% block titulo %}Reporte {{ reporte.codigo }}{% endblock %}
+{% block contenido %}
+<div class="angosto">
+  <p><a href="{{ url_for('admin.panel') }}">← Volver al panel</a></p>
+  <article class="tarjeta">
+    <div class="encabezado"><h1>{{ reporte.codigo }}</h1>{{ etiqueta(reporte.estado) }}</div>
+    <dl>
+      <dt>Tipo de problema</dt><dd>{{ reporte.tipo }}</dd>
+      <dt>Descripción</dt><dd class="texto-usuario">{{ reporte.descripcion }}</dd>
+      <dt>Ubicación</dt><dd>{{ reporte.ubicacion }}</dd>
+      <dt>Fecha de registro</dt><dd>{{ reporte.creado_en|fecha }}</dd>
+      <dt>Última actualización</dt><dd>{{ reporte.actualizado_en|fecha }}</dd>
+    </dl>
+    <h2>Fotografía</h2>
+    {% if tiene_foto %}
+      <a href="{{ url_for('admin.foto', reporte_id=reporte.id) }}" target="_blank" rel="noopener">
+        <img class="foto" src="{{ url_for('admin.foto', reporte_id=reporte.id) }}" alt="Foto del reporte {{ reporte.codigo }}">
+      </a>
+    {% else %}<p>Este reporte no tiene fotografía.</p>{% endif %}
+  </article>
+
+  <form class="tarjeta" method="post" action="{{ url_for('admin.cambiar_estado', reporte_id=reporte.id) }}" data-envio-unico>
+    <h2>Actualizar seguimiento</h2>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="estado">Estado</label>
+    <select id="estado" name="estado">
+      {% for e in estados %}<option {% if reporte.estado == e %}selected{% endif %}>{{ e }}</option>{% endfor %}
+    </select>
+    <label for="nota">Nota (opcional)</label>
+    <textarea id="nota" name="nota" rows="3" maxlength="300" placeholder="Ej.: Se informó a la entidad responsable."></textarea>
+    <small>El ciudadano verá esta nota. No escribas información privada.</small>
+    <button class="boton" type="submit">Guardar cambios</button>
+  </form>
+
+  <section class="tarjeta"><h2>Historial</h2>{{ linea_tiempo(historial) }}</section>
+
+  <details class="tarjeta zona-peligro">
+    <summary>Eliminar este reporte</summary>
+    <form method="post" action="{{ url_for('admin.eliminar', reporte_id=reporte.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <p>Se borrarán el reporte, su foto y su historial. No se puede deshacer.</p>
+      <label class="casilla"><input type="checkbox" name="confirmar" value="si" required> Confirmo que quiero eliminarlo</label>
+      <button class="boton boton-peligro" type="submit">Eliminar definitivamente</button>
+    </form>
+  </details>
+</div>
+{% endblock %}

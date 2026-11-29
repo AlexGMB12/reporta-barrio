@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}Registrar incidencia{% endblock %}
+{% block contenido %}
+<div class="angosto">
+  <h1>Registrar una incidencia</h1>
+  <p>Los campos marcados con * son obligatorios. No incluyas datos personales en el texto ni en la foto.</p>
+
+  {% if errores %}
+    <p class="aviso aviso-error" role="alert">Revisa los campos marcados. Si habías elegido una foto, selecciónala otra vez.</p>
+  {% endif %}
+
+  <form class="tarjeta" method="post" enctype="multipart/form-data" data-envio-unico>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="trampa" aria-hidden="true">
+      <label>No llenar <input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label>
+    </div>
+
+    <label for="tipo">Tipo de problema *</label>
+    <select id="tipo" name="tipo" required>
+      <option value="">Selecciona una opción</option>
+      {% for t in tipos %}<option {% if datos.tipo == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+    </select>
+    {% if errores.tipo %}<p class="error-campo">{{ errores.tipo }}</p>{% endif %}
+
+    <label for="descripcion">Descripción *</label>
+    <textarea id="descripcion" name="descripcion" rows="5" minlength="10" maxlength="1000" required
+      placeholder="Ej.: Hay un bache grande que dificulta el paso de los vehículos.">{{ datos.descripcion }}</textarea>
+    <small>Entre 10 y 1000 caracteres.</small>
+    {% if errores.descripcion %}<p class="error-campo">{{ errores.descripcion }}</p>{% endif %}
+
+    <label for="ubicacion">Ubicación *</label>
+    <input id="ubicacion" name="ubicacion" type="text" minlength="5" maxlength="200" required
+      value="{{ datos.ubicacion }}" placeholder="Barrio, calles y un punto de referencia">
+    {% if errores.ubicacion %}<p class="error-campo">{{ errores.ubicacion }}</p>{% endif %}
+
+    <label for="foto">Fotografía (opcional)</label>
+    <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" data-max-mb="{{ MAX_FOTO_MB }}">
+    <small>JPG, PNG o WEBP, máximo {{ MAX_FOTO_MB }} MB.</small>
+    {% if errores.foto %}<p class="error-campo">{{ errores.foto }}</p>{% endif %}
+    <img id="vista-previa" class="foto" alt="Vista previa de la foto elegida" hidden>
+
+    <button class="boton" type="submit">Enviar reporte</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Inicio{% endblock %} · {{ NOMBRE }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+  <header class="barra">
+    <div class="contenedor barra-interior">
+      <a class="marca" href="{{ url_for('publico.inicio') }}"><span class="marca-punto" aria-hidden="true"></span>{{ NOMBRE }}</a>
+      <nav aria-label="Menú principal">
+        <a href="{{ url_for('publico.registrar') }}">Registrar</a>
+        <a href="{{ url_for('publico.seguimiento') }}">Seguimiento</a>
+        {% if g.admin %}
+          <a href="{{ url_for('admin.panel') }}">Panel</a>
+          <form method="post" action="{{ url_for('admin.salir') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="enlace-boton">Cerrar sesión</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('admin.panel') if session.get('admin_id') else url_for('admin.login') }}">Administrador</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    {% for categoria, mensaje in get_flashed_messages(with_categories=true) %}
+      <p class="aviso aviso-{{ categoria }}" role="status">{{ mensaje }}</p>
+    {% endfor %}
+    {% block contenido %}{% endblock %}
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">{{ NOMBRE }} · Proyecto de grado de Bachillerato en Informática · Ecuador</div>
+  </footer>
+</body>
+</html>

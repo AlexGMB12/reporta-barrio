@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Reporte enviado{% endblock %}
+{% block contenido %}
+<div class="angosto tarjeta centrado">
+  <h1>¡Reporte guardado!</h1>
+  <p>Este es tu código de seguimiento:</p>
+  <p class="codigo-grande" id="codigo">{{ codigo }}</p>
+  <p><strong>Anótalo o toma una captura.</strong> Lo necesitarás para consultar el estado.</p>
+  <div class="acciones">
+    <button class="boton boton-claro" type="button" data-copiar="{{ codigo }}" hidden>Copiar código</button>
+    <a class="boton" href="{{ url_for('publico.seguimiento', codigo=codigo) }}">Ver mi reporte</a>
+  </div>
+  <p><a href="{{ url_for('publico.registrar') }}">Registrar otra incidencia</a></p>
+</div>
+{% endblock %}

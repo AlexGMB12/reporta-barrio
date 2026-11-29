@@ -1,0 +1,14 @@
+{% macro etiqueta(estado) -%}
+<span class="estado estado-{{ estado|lower|replace(' ', '-') }}">{{ estado }}</span>
+{%- endmacro %}
+
+{% macro linea_tiempo(historial) %}
+<ol class="historial">
+  {% for h in historial %}
+  <li>
+    {{ etiqueta(h.estado) }} <time>{{ h.fecha|fecha }}</time>
+    {% if h.nota %}<p class="texto-usuario">{{ h.nota }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ol>
+{% endmacro %}

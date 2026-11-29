@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_partes.html" import etiqueta, linea_tiempo %}
+{% block titulo %}Seguimiento{% endblock %}
+{% block contenido %}
+<div class="angosto">
+  <h1>Seguimiento de un reporte</h1>
+  <form class="tarjeta" method="get">
+    <label for="codigo">Código de seguimiento</label>
+    <input id="codigo" name="codigo" type="text" maxlength="20" required value="{{ buscado }}" placeholder="RB-XXXXXXXX">
+    <button class="boton" type="submit">Consultar</button>
+  </form>
+
+  {% if error %}<p class="aviso aviso-error" role="alert">{{ error }}</p>{% endif %}
+
+  {% if reporte %}
+  <article class="tarjeta">
+    <div class="encabezado"><h2>{{ reporte.codigo }}</h2>{{ etiqueta(reporte.estado) }}</div>
+    <dl>
+      <dt>Tipo de problema</dt><dd>{{ reporte.tipo }}</dd>
+      <dt>Descripción</dt><dd class="texto-usuario">{{ reporte.descripcion }}</dd>
+      <dt>Ubicación</dt><dd>{{ reporte.ubicacion }}</dd>
+      <dt>Fecha de registro</dt><dd>{{ reporte.creado_en|fecha }}</dd>
+    </dl>
+    <h3>Historial</h3>
+    {{ linea_tiempo(historial) }}
+  </article>
+  {% endif %}
+</div>
+{% endblock %}
